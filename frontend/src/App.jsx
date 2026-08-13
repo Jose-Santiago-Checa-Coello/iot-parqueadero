@@ -17,6 +17,7 @@ import PrediccionChart from './components/PrediccionChart';
 import { colors } from './theme';
 
 const INTERVALO_MS = 5000;
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 export default function App() {
   const [estado, setEstado] = useState(null); // respuesta de /api/plazas
@@ -26,7 +27,7 @@ export default function App() {
 
   const cargarPlazas = useCallback(async () => {
     try {
-      const res = await fetch('/api/plazas');
+      const res = await fetch(`${API_URL}/api/plazas`);
       if (!res.ok) {
         const cuerpo = await res.json().catch(() => ({}));
         throw new Error(cuerpo.error || `Error ${res.status} del backend`);
@@ -41,7 +42,7 @@ export default function App() {
 
   const cargarPrediccion = useCallback(async () => {
     try {
-      const res = await fetch('/api/prediccion');
+      const res = await fetch(`${API_URL}/api/prediccion`);
       if (!res.ok) return;
       const json = await res.json();
       setPrediccion(
@@ -124,10 +125,9 @@ export default function App() {
       </Box>
 
       {error && (
-        <Alert severity="warning" variant="outlined" sx={{ mb: 3 }}>
-          {error}. Verifica que el backend esté corriendo en el puerto 3000 (npm start en
-          /backend). El tablero reintenta automáticamente cada 5 segundos.
-        </Alert>
+          <Alert severity="warning" variant="outlined" sx={{ mb: 3 }}>
+            {error}. Reintentando conexión con el backend...
+          </Alert>
       )}
 
       {/* ── Indicadores rápidos ────────────────────────────────── */}
