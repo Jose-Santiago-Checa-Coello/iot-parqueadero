@@ -1,13 +1,14 @@
 require('dotenv').config();
-
-// Inicializa Firebase (maneja con gracia la falta de serviceAccountKey.json)
 require('./src/config/firebase');
 
 const express = require('express');
+const cors = require('cors'); // <-- 1. Importas cors
 const plazaRoutes = require('./src/routes/plazaRoutes');
 const { iniciarMqtt } = require('./src/mqtt/mqtt');
 
 const app = express();
+
+app.use(cors()); // <-- 2. Lo habilitas ANTES de tus rutas
 app.use(express.json());
 
 // Rutas REST
