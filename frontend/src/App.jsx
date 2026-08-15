@@ -16,7 +16,7 @@ import StatTile from './components/StatTile';
 import PrediccionChart from './components/PrediccionChart';
 import { colors } from './theme';
 
-const INTERVALO_MS = 5000;
+const INTERVALO_MS = 1000;
 const API_URL = import.meta.env.VITE_API_URL || '';
 
 export default function App() {
